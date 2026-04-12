@@ -15,4 +15,8 @@ jobs:
       - name: Push to hub
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: git push https://Anand1-1:$HF_TOKEN@huggingface.co/spaces/Anand1-1/Code_Assist main
+        run: |
+          git remote add space https://Anand1-1:$HF_TOKEN@huggingface.co/spaces/Anand1-1/Code_Assist
+          git fetch space
+          git pull space main --rebase
+          git push space main
